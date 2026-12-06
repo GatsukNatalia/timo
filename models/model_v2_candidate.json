@@ -1,0 +1,18 @@
+{
+  "version": "v2_candidate",
+  "status": "rejected",
+  "algorithm": "HistGradientBoostingClassifier",
+  "training_rows": 13106,
+  "validation_rows": 463,
+  "validation_fraud": 7,
+  "metrics": {
+    "roc_auc": 0.5554511278195489,
+    "average_precision": 0.01837308919332391,
+    "prevalence_gap": 0.045598301920128516
+  },
+  "acceptance_rules": {
+    "roc_auc_not_worse_than_0_01": false,
+    "prevalence_gap_reduced": false
+  },
+  "previous_version": "v1"
+}

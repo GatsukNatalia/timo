@@ -1,0 +1,8 @@
+{
+  "version": "v1",
+  "model_file": "model_v1.joblib",
+  "previous": null,
+  "status": "active",
+  "threshold_from_pr4": 0.06,
+  "review_capacity": 0.10
+}

@@ -1,0 +1,24 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.65", fontname="Arial", label="Логическая архитектура системы", labelloc=t, fontsize=18];
+  node [shape=box, style="rounded,filled", fillcolor="#EEF4FB", color="#52789D", fontname="Arial", fontsize=10, margin="0.16,0.10"];
+  edge [color="#526579", fontname="Arial", fontsize=9, arrowsize=0.8];
+  analyst [label="Специалист страховой компании"];
+  batch [label="Приём и проверка CSV-порции"];
+  prep [label="Подготовка признаков\n(pr4_features.py)"];
+  model [label="ML-модуль\nHistGradientBoosting\nоценка риска"];
+  ranking [label="Ранжирование\nверхние 10% на проверку"];
+  storage [shape=cylinder, label="Хранилище SQLite\nraw_data / predictions\nmetrics_history / runs", fillcolor="#F4F1E8", color="#9A8653"];
+  dashboard [label="Панель Streamlit"];
+  api [label="REST API FastAPI"];
+  monitor [label="Мониторинг и\nпереобучение"];
+  analyst -> batch [label="CSV"];
+  batch -> prep -> model -> ranking;
+  batch -> storage;
+  ranking -> storage;
+  model -> api [label="вероятность"];
+  storage -> dashboard [label="KPI / очередь"];
+  storage -> monitor;
+  monitor -> model [label="кандидат / версия", style=dashed];
+  analyst -> dashboard [label="просмотр"];
+  analyst -> api [label="запрос прогноза"];
+}

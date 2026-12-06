@@ -1,0 +1,17 @@
+{
+  "before": {
+    "raw_data": 6168,
+    "predictions": 6168,
+    "metrics_history": 104,
+    "runs": 11
+  },
+  "after": {
+    "raw_data": 6168,
+    "predictions": 6168,
+    "metrics_history": 104,
+    "runs": 12
+  },
+  "raw_data_unchanged": true,
+  "predictions_unchanged": true,
+  "repeat_status": "OK"
+}

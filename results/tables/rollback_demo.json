@@ -1,0 +1,9 @@
+{
+  "before": "v1",
+  "temporary_switch": "v2_candidate",
+  "candidate_loaded_in_isolated_copy": true,
+  "rollback_result": "v1",
+  "after_rollback": "v1",
+  "production_pointer_changed": false,
+  "note": "Проверка выполнена в изолированной копии; действующий models/current.json не изменялся."
+}

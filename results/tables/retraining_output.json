@@ -1,0 +1,25 @@
+{
+  "active_version": "v1",
+  "candidate_version": "v2_candidate",
+  "training_rows": 13106,
+  "validation_rows": 463,
+  "validation_fraud": 7,
+  "active": {
+    "roc_auc": 0.5764411027568922,
+    "average_precision": 0.019292483278657423,
+    "prevalence_gap": 0.022070311215547492
+  },
+  "candidate": {
+    "roc_auc": 0.5554511278195489,
+    "average_precision": 0.01837308919332391,
+    "prevalence_gap": 0.045598301920128516
+  },
+  "rules": {
+    "roc_auc_not_worse_than_0_01": false,
+    "prevalence_gap_reduced": false
+  },
+  "accepted": false,
+  "decision": "Кандидат отклонён; действующая версия сохранена",
+  "candidate_file": "models/model_v2_candidate.joblib",
+  "note": "Кандидат обучен на initial train + batch_01..batch_03 + первых 70% batch_04; проверка выполнена на последних 30% batch_04."
+}

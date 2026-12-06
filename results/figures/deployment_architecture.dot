@@ -1,0 +1,27 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.55", ranksep="0.75", fontname="Arial", label="Физическая архитектура и развертывание", labelloc=t, fontsize=18];
+  node [shape=box, style="rounded,filled", fillcolor="#EEF4FB", color="#52789D", fontname="Arial", fontsize=10, margin="0.16,0.10"];
+  edge [color="#526579", fontname="Arial", fontsize=9, arrowsize=0.8];
+  subgraph cluster_workstation {
+    label="Рабочая станция / Google Colab"; color="#9AA9B8"; style="rounded";
+    cli [label="Python CLI\nprocess_batch.py\nrun_all_batches.py"];
+    model [label="models/\nmodel_v1.joblib\ncurrent.json"];
+    db [shape=cylinder, label="SQLite\ninsurance_system.sqlite", fillcolor="#F4F1E8", color="#9A8653"];
+    api [label="Uvicorn + FastAPI\nпорт 8000"];
+    ui [label="Streamlit\nпорт 8501"];
+    retrain [label="retrain.py\nкандидат модели"];
+    files [shape=folder, label="CSV-порции\ndata/incoming/"];
+    cli -> files [dir=back, label="читает"];
+    cli -> model [label="загружает"];
+    cli -> db [label="запись"];
+    api -> model [label="загрузка версии"];
+    api -> db [label="/metrics"];
+    ui -> db [label="чтение KPI"];
+    retrain -> model [label="сравнение / версия"];
+    retrain -> db [style=dashed, label="сигнал мониторинга"];
+  }
+  browser [label="Браузер пользователя"];
+  client [label="Внешний клиент API"];
+  browser -> ui [label="HTTP :8501"];
+  client -> api [label="HTTP :8000"];
+}
